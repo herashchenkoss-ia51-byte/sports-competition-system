@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Керування командами</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+        <div class="header">
+            <h1>Керування командами</h1>
+            <p>Сторінка для додавання, редагування та видалення спортивних команд.</p>
+        </div>
+
+        <div class="nav">
+            <a class="btn btn-light" href="/schedule">Перейти до розкладу</a>
+            <a class="btn btn-primary" href="/admin/games">Керування іграми</a>
+            <a class="btn btn-success" href="/admin/teams/new">Додати команду</a>
+        </div>
+
+        <div class="card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Назва команди</th>
+                        <th>Місто</th>
+                        <th>Вид спорту</th>
+                        <th>Дії</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="team : ${teams}">
+                        <td th:text="${team.id}"></td>
+                        <td th:text="${team.name}"></td>
+                        <td th:text="${team.city}"></td>
+                        <td th:text="${team.sportType}"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-warning"
+                                   th:href="@{/admin/teams/edit/{id}(id=${team.id})}">
+                                    Редагувати
+                                </a>
+
+                                <a class="btn btn-danger"
+                                   th:href="@{/admin/teams/delete/{id}(id=${team.id})}"
+                                   onclick="return confirm('Ви впевнені, що хочете видалити команду?')">
+                                    Видалити
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

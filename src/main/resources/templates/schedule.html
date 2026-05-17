@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Розклад спортивних змагань</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+        <div class="header">
+            <h1>Розклад спортивних змагань</h1>
+            <p>Перегляд майбутніх і завершених спортивних ігор, пошук матчів за назвою команди.</p>
+        </div>
+
+        <div class="nav">
+            <a class="btn btn-primary" href="/schedule">Увесь розклад</a>
+            <a class="btn btn-light" href="/results">Результати ігор</a>
+            <a class="btn btn-success" href="/admin/games">Панель адміністратора</a>
+        </div>
+
+        <div class="card">
+            <form class="search-form" action="/search" method="get">
+                <input type="text"
+                       id="teamName"
+                       name="teamName"
+                       placeholder="Введіть назву команди для пошуку">
+                <button class="btn btn-primary" type="submit">Пошук</button>
+            </form>
+
+            <h2 th:if="${teamName != null}">
+                Результати пошуку для команди:
+                <span th:text="${teamName}"></span>
+            </h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Дата та час</th>
+                        <th>Команда 1</th>
+                        <th>Команда 2</th>
+                        <th>Місце проведення</th>
+                        <th>Статус</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="game : ${games}">
+                        <td th:text="${game.gameDate}"></td>
+                        <td th:text="${game.firstTeam.name}"></td>
+                        <td th:text="${game.secondTeam.name}"></td>
+                        <td th:text="${game.location}"></td>
+                        <td>
+                            <span class="badge badge-planned"
+                                  th:if="${game.status == 'Запланована'}"
+                                  th:text="${game.status}">
+                            </span>
+
+                            <span class="badge badge-finished"
+                                  th:if="${game.status == 'Завершена'}"
+                                  th:text="${game.status}">
+                            </span>
+
+                            <span class="badge badge-cancelled"
+                                  th:if="${game.status == 'Скасована'}"
+                                  th:text="${game.status}">
+                            </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-message" th:if="${games.isEmpty()}">
+                Ігор за заданою назвою команди не знайдено.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

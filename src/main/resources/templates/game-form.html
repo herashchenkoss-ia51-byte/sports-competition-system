@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма гри</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+        <div class="header">
+            <h1>Створення або редагування гри</h1>
+            <p>Заповніть інформацію про дату, місце проведення, команди та статус гри.</p>
+        </div>
+
+        <div class="card">
+            <form action="/admin/games/save" method="post">
+
+                <input type="hidden" name="id" th:value="${game.id}">
+
+                <div class="form-group">
+                    <label>Перша команда</label>
+                    <select name="firstTeamId" required>
+                        <option th:each="team : ${teams}"
+                                th:value="${team.id}"
+                                th:text="${team.name}"
+                                th:selected="${game.firstTeam != null and game.firstTeam.id == team.id}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Друга команда</label>
+                    <select name="secondTeamId" required>
+                        <option th:each="team : ${teams}"
+                                th:value="${team.id}"
+                                th:text="${team.name}"
+                                th:selected="${game.secondTeam != null and game.secondTeam.id == team.id}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Дата та час гри</label>
+                    <input type="datetime-local"
+                           name="gameDate"
+                           th:value="${#temporals.format(game.gameDate, 'yyyy-MM-dd''T''HH:mm')}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label>Місце проведення</label>
+                    <input type="text" name="location" th:value="${game.location}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Статус</label>
+                    <select name="status" required>
+                        <option value="Запланована" th:selected="${game.status == 'Запланована'}">Запланована</option>
+                        <option value="Завершена" th:selected="${game.status == 'Завершена'}">Завершена</option>
+                        <option value="Скасована" th:selected="${game.status == 'Скасована'}">Скасована</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-success" type="submit">Зберегти</button>
+                <a class="btn btn-light" href="/admin/games">Назад до списку ігор</a>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

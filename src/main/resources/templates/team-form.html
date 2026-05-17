@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма команди</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+        <div class="header">
+            <h1>Створення або редагування команди</h1>
+            <p>Заповніть інформацію про спортивну команду.</p>
+        </div>
+
+        <div class="card">
+            <form action="/admin/teams/save" method="post" th:object="${team}">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="form-group">
+                    <label>Назва команди</label>
+                    <input type="text" th:field="*{name}" placeholder="Наприклад: Динамо" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Місто</label>
+                    <input type="text" th:field="*{city}" placeholder="Наприклад: Київ" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Вид спорту</label>
+                    <input type="text" th:field="*{sportType}" placeholder="Наприклад: Футбол" required>
+                </div>
+
+                <button class="btn btn-success" type="submit">Зберегти</button>
+                <a class="btn btn-light" href="/admin/teams">Назад до списку команд</a>
+
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

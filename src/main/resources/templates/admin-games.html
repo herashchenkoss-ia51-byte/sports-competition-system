@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Керування розкладом ігор</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+        <div class="header">
+            <h1>Керування розкладом ігор</h1>
+            <p>Адміністративна панель для створення, редагування, видалення ігор та внесення результатів спортивних змагань.</p>
+        </div>
+
+        <div class="nav">
+            <a class="btn btn-light" href="/schedule">Перейти до розкладу</a>
+            <a class="btn btn-success" href="/admin/games/new">Створити новий запис про гру</a>
+            <a class="btn btn-primary" href="/results">Переглянути результати</a>
+            <a class="btn btn-primary" href="/admin/teams">Керування командами</a>
+        </div>
+
+        <div class="card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Дата та час</th>
+                        <th>Команда 1</th>
+                        <th>Команда 2</th>
+                        <th>Місце проведення</th>
+                        <th>Статус</th>
+                        <th>Дії</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="game : ${games}">
+                        <td th:text="${game.id}"></td>
+                        <td th:text="${game.gameDate}"></td>
+                        <td th:text="${game.firstTeam.name}"></td>
+                        <td th:text="${game.secondTeam.name}"></td>
+                        <td th:text="${game.location}"></td>
+                        <td>
+                            <span class="badge badge-planned"
+                                  th:if="${game.status == 'Запланована'}"
+                                  th:text="${game.status}">
+                            </span>
+
+                            <span class="badge badge-finished"
+                                  th:if="${game.status == 'Завершена'}"
+                                  th:text="${game.status}">
+                            </span>
+
+                            <span class="badge badge-cancelled"
+                                  th:if="${game.status == 'Скасована'}"
+                                  th:text="${game.status}">
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn btn-warning"
+                                   th:href="@{/admin/games/edit/{id}(id=${game.id})}">
+                                    Редагувати
+                                </a>
+
+                                <a class="btn btn-primary"
+                                   th:href="@{/admin/results/game/{id}(id=${game.id})}">
+                                    Внести результат
+                                </a>
+
+                                <a class="btn btn-danger"
+                                   th:href="@{/admin/games/delete/{id}(id=${game.id})}"
+                                   onclick="return confirm('Ви впевнені, що хочете видалити гру?')">
+                                    Видалити
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="footer-note">
+                Дані таблиці формуються з бази даних системи.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

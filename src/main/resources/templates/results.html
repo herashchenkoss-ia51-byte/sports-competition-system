@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Результати спортивних змагань</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="container">
+
+        <div class="header">
+            <h1>Результати спортивних змагань</h1>
+            <p>Сторінка перегляду результатів завершених матчів.</p>
+        </div>
+
+        <div class="nav">
+            <a class="btn btn-light" href="/schedule">Розклад змагань</a>
+            <a class="btn btn-success" href="/admin/games">Панель адміністратора</a>
+        </div>
+
+        <div class="card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Дата гри</th>
+                        <th>Команда 1</th>
+                        <th>Рахунок</th>
+                        <th>Команда 2</th>
+                        <th>Переможець</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="result : ${results}">
+                        <td th:text="${result.game.gameDate}"></td>
+                        <td th:text="${result.game.firstTeam.name}"></td>
+                        <td class="score">
+                            <span th:text="${result.firstTeamScore}"></span>
+                            :
+                            <span th:text="${result.secondTeamScore}"></span>
+                        </td>
+                        <td th:text="${result.game.secondTeam.name}"></td>
+                        <td th:text="${result.winner}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-message" th:if="${results.isEmpty()}">
+                Результати ігор ще не внесено.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
